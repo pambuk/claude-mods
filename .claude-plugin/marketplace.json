@@ -1,0 +1,5 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "pambuk" },
+  "plugins": [{ "name": "neon-city", "source": "./neon-city", "description": "Cyberpunk 2077-inspired look for the Claude desktop app: navy palette, cyan accent, teal chamfered bubbles, neon-streak backdrop." }]
+}
