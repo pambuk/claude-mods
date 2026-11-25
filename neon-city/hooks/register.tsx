@@ -64,14 +64,13 @@ export const register: Register = on => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
     if (unpainted !== undefined) $.ui.toast(unpainted)
 
-    let set
+    // No status line when nothing draws the theme: a terminal session would show it on every start.
     try {
-      set = await $.theme.set(LOOK)
+      await $.theme.set(LOOK)
     } catch (error) {
       $.ui.toast(String(error))
-      set = await $.theme.set(SKYLINE)
+      await $.theme.set(SKYLINE)
     }
-    if (!set.isDrawn) $.ui.status(set.reason)
 
     return next(e)
   })
